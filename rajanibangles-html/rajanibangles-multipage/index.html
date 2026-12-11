@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajni Bangles | Premium Bangles in Delhi | Since 1992</title>
+  <meta name="description" content="Rajni Bangles - Wholesale & Retail of Glass, Metal, Lac, Designer & Bridal Bangles. Multiple branches in Delhi. Since 1992." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .cat-card {
+      background: #fff; border-radius: 1rem; padding: 1.5rem 1rem; text-align: center;
+      border: 1px solid transparent; transition: all 0.4s; cursor: pointer;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .cat-card:hover {
+      border-color: var(--gold-500); box-shadow: 0 15px 30px -8px rgba(212,175,55,0.25); transform: translateY(-6px);
+    }
+    .cat-icon {
+      width: 4rem; height: 4rem; margin: 0 auto 1rem; border-radius: 50%;
+      background: var(--maroon-50); color: var(--maroon-800);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: all 0.4s;
+    }
+    .cat-card:hover .cat-icon {
+      background: linear-gradient(135deg, var(--maroon-900), var(--maroon-700));
+      color: var(--gold-400); transform: scale(1.1) rotate(5deg);
+    }
+    .cat-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--maroon-900); }
+    .cat-card p { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="branches.html"><i class="fas fa-map-marker-alt" style="color:var(--gold-400);margin-right:0.4rem;"></i>Delhi • Multiple Branches</a>
+        <a href="tel:+918047660127"><i class="fas fa-phone-alt" style="color:var(--gold-400);margin-right:0.4rem;"></i>+91 80476 60127</a>
+        <a href="mailto:info@rajanibangles.com"><i class="fas fa-envelope" style="color:var(--gold-400);margin-right:0.4rem;"></i>info@rajanibangles.com</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:1.25rem;">
+        <div style="display:flex;gap:0.75rem;">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <button class="inquiry-btn" onclick="openInquiry()"><i class="fas fa-comment-dots"></i> Inquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo.png" alt="Rajni Bangles" class="logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="openInquiry()"><i class="fas fa-envelope-open-text"></i> Get Quote</button>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="active">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="products.html">Products</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="branches.html">Branches</a>
+      <a href="contact.html">Contact</a>
+      <button class="btn-full" onclick="openInquiry()">Inquiry / Get Quote</button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SLIDER ========== -->
+  <section class="hero-slider">
+    <!-- Slide 1 -->
+    <div class="hero-slide active">
+      <div class="slide-bg">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1600&q=80" alt="Premium Bangles" />
+      </div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <div class="slide-badge"><span style="width:8px;height:8px;background:var(--gold-400);border-radius:50%;display:inline-block;"></span> Trusted since 1992</div>
+          <h2>Adorn Your Wrists with<br><span>Timeless Elegance</span></h2>
+          <p>Discover Delhi’s finest collection of Glass, Metal, Lac & Designer Bangles. From daily wear to bridal grandeur.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <a href="products.html" class="btn-primary">Explore Collection <i class="fas fa-arrow-right"></i></a>
+            <button class="btn-outline" style="border-color:#fff;color:#fff;" onclick="openInquiry()"><i class="fas fa-phone-alt"></i> Request Quote</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide">
+      <div class="slide-bg">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1600&q=80" alt="Bridal Bangles" />
+      </div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <div class="slide-badge"><span style="width:8px;height:8px;background:var(--gold-400);border-radius:50%;display:inline-block;"></span> Bridal Collection</div>
+          <h2>Make Your Special Day<br><span>Unforgettable</span></h2>
+          <p>Complete bridal bangle sets with rich gold finish and traditional motifs. Perfect for the modern Indian bride.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <a href="products.html" class="btn-primary">View Bridal Sets <i class="fas fa-arrow-right"></i></a>
+            <button class="btn-outline" style="border-color:#fff;color:#fff;" onclick="openInquiry()">Get Wholesale Rates</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide">
+      <div class="slide-bg">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1600&q=80" alt="Wholesale Bangles" />
+      </div>
+      <div class="slide-overlay"></div>
+      <div class="container">
+        <div class="slide-content">
+          <div class="slide-badge"><span style="width:8px;height:8px;background:var(--gold-400);border-radius:50%;display:inline-block;"></span> Wholesale Special</div>
+          <h2>Best Wholesale Rates<br><span>in Delhi</span></h2>
+          <p>Trusted by retailers & boutiques across India. Competitive pricing, quality assured, fast dispatch.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <button class="btn-primary" onclick="openInquiry()">Get Wholesale Quote <i class="fas fa-arrow-right"></i></button>
+            <a href="branches.html" class="btn-outline" style="border-color:#fff;color:#fff;">Visit Our Showroom</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <div class="hero-arrows">
+      <button class="prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <button class="next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Dots -->
+    <div class="hero-nav">
+      <button class="hero-dot active" aria-label="Slide 1"></button>
+      <button class="hero-dot" aria-label="Slide 2"></button>
+      <button class="hero-dot" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <!-- Categories Preview -->
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header">
+        <div class="subtitle">Our Collections</div>
+        <h2>Bangle Categories</h2>
+        <div class="divider"></div>
+        <p>From traditional glass to contemporary designer pieces — every style for every occasion.</p>
+      </div>
+      <div class="grid-6">
+        <a href="categories.html" class="cat-card">
+          <div class="cat-icon"><i class="fas fa-circle"></i></div>
+          <h3>Glass Bangles</h3><p>Classic & Colorful</p>
+        </a>
+        <a href="categories.html" class="cat-card">
+          <div class="cat-icon"><i class="fas fa-ring"></i></div>
+          <h3>Metal Bangles</h3><p>Durable & Stylish</p>
+        </a>
+        <a href="categories.html" class="cat-card">
+          <div class="cat-icon"><i class="fas fa-palette"></i></div>
+          <h3>Lac Bangles</h3><p>Traditional Art</p>
+        </a>
+        <a href="categories.html" class="cat-card">
+          <div class="cat-icon"><i class="fas fa-star"></i></div>
+          <h3>Designer</h3><p>Latest Trends</p>
+        </a>
+        <a href="categories.html" class="cat-card">
+          <div class="cat-icon"><i class="fas fa-heart"></i></div>
+          <h3>Bridal Sets</h3><p>Wedding Special</p>
+        </a>
+        <a href="categories.html" class="cat-card">
+          <div class="cat-icon"><i class="fas fa-feather"></i></div>
+          <h3>Velvet / Fancy</h3><p>Soft & Elegant</p>
+        </a>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a href="categories.html" class="btn-outline">View All Categories <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="subtitle">Featured Collection</div>
+        <h2>Popular Bangles</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="product-grid">
+        <div class="card product-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=80" alt="Red Glass" />
+            <div class="tags"><span class="tag">Festive</span><span class="tag">Traditional</span></div>
+          </div>
+          <div class="body">
+            <h3>Classic Red Glass Bangles Set</h3>
+            <div class="price">₹ 90 / Box</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80" alt="Metal" />
+            <div class="tags"><span class="tag">Metal</span><span class="tag">Designer</span></div>
+          </div>
+          <div class="body">
+            <h3>Designer Metal Bangle Set</h3>
+            <div class="price">₹ 180 / Box</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80" alt="Stone" />
+            <div class="tags"><span class="tag">Stone Work</span><span class="tag">Party</span></div>
+          </div>
+          <div class="body">
+            <h3>Stone Work Glass Bangles</h3>
+            <div class="price">₹ 65 / Box</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80" alt="Bridal" />
+            <div class="tags"><span class="tag">Bridal</span><span class="tag">Wedding</span></div>
+          </div>
+          <div class="body">
+            <h3>Bridal Gold Finish Set</h3>
+            <div class="price">₹ 450 / Set</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a href="products.html" class="btn-primary">View All Products <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT + TEAM ========== -->
+  <section class="section section-cream" id="about">
+    <div class="container">
+      <div style="display:grid;gap:3rem;align-items:center;" class="about-preview">
+        <div style="display:grid;gap:2.5rem;">
+          <div>
+            <div class="subtitle">Our Story</div>
+            <h2 class="font-display" style="font-size:clamp(1.75rem,3vw,2.5rem);color:var(--maroon-900);margin:0.5rem 0 1rem;line-height:1.3;">Crafting Beauty, Building Trust Since 1992</h2>
+            <p style="color:var(--text-muted);line-height:1.7;margin-bottom:1rem;">
+              Rajni Bangles began as a small family business in Delhi with a simple vision — to bring beautiful, high-quality bangles to every woman at fair prices. Over three decades later, we are one of Delhi’s trusted names in wholesale and retail.
+            </p>
+            <p style="color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem;">
+              We specialize in Glass, Metal, Lac, Velvet, Stone-work and Designer bangles for retailers, boutiques and brides across India.
+            </p>
+            <a href="about.html" class="btn-outline">Know More About Us <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Our Team (just below about) -->
+      <div style="margin-top:4.5rem;">
+        <div class="section-header">
+          <div class="subtitle">The People Behind</div>
+          <h2>Our Team</h2>
+          <div class="divider"></div>
+          <p>Passionate experts dedicated to quality and service.</p>
+        </div>
+        <div class="grid-3">
+          <div class="team-card">
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Founder" />
+            </div>
+            <div class="info">
+              <h3>Rajesh Kumar</h3>
+              <div class="role">Founder & Managing Director</div>
+              <p>Leading Rajni Bangles since 1992 with a vision for quality and trust in the wholesale market.</p>
+              <div class="team-social">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Design Head" />
+            </div>
+            <div class="info">
+              <h3>Priya Sharma</h3>
+              <div class="role">Head of Design</div>
+              <p>Creates trend-setting designs blending traditional craftsmanship with modern aesthetics.</p>
+              <div class="team-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Sales Head" />
+            </div>
+            <div class="info">
+              <h3>Amit Verma</h3>
+              <div class="role">Wholesale Sales Head</div>
+              <p>Ensures seamless bulk orders and builds long-term relationships with retailers across India.</p>
+              <div class="team-social">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="subtitle">What Clients Say</div>
+        <h2>Testimonials</h2>
+        <div class="divider"></div>
+        <p>Trusted by retailers, boutiques and brides across Delhi and beyond.</p>
+      </div>
+      <div class="grid-3">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">“Best quality glass and metal bangles at wholesale rates. We’ve been ordering from Rajni Bangles for 8 years. Reliable and consistent.”</p>
+          <div class="author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Client" />
+            <div>
+              <div class="author-name">Sunita Devi</div>
+              <div class="author-role">Boutique Owner, Karol Bagh</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">“Their bridal sets are stunning. My customers always come back asking for more. Packaging and delivery are always on time.”</p>
+          <div class="author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Client" />
+            <div>
+              <div class="author-name">Meena Kapoor</div>
+              <div class="author-role">Retailer, Chandni Chowk</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">“Genuine wholesale rates and huge variety. From lac to designer — everything under one roof. Highly recommended for bulk buyers.”</p>
+          <div class="author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Client" />
+            <div>
+              <div class="author-name">Rakesh Jain</div>
+              <div class="author-role">Wholesale Buyer, Sadar Bazaar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== YOUTUBE VIDEO (Auto play/pause on scroll) ========== -->
+  <section class="video-section" id="videoSection">
+    <div class="container">
+      <div class="section-header" style="color:#fff;">
+        <div class="subtitle" style="color:var(--gold-400);">Watch Us</div>
+        <h2 style="color:#fff;">Experience Rajni Bangles</h2>
+        <div class="divider"></div>
+        <p style="color:rgba(255,255,255,0.75);">A glimpse into our craftsmanship and collections. Video plays when you scroll here.</p>
+      </div>
+      <div class="video-wrap">
+        <!-- Replace VIDEO_ID with your actual YouTube video ID -->
+        <iframe
+          id="ytPlayer"
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
+          title="Rajni Bangles Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p style="text-align:center;margin-top:1.25rem;font-size:0.85rem;color:rgba(255,255,255,0.5);">
+        Replace the video ID in the code with your own YouTube video link.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="background:linear-gradient(135deg,var(--maroon-900),var(--maroon-800));padding:4rem 0;text-align:center;color:#fff;">
+    <div class="container">
+      <h2 class="font-display" style="font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:1rem;">Looking for Wholesale Rates?</h2>
+      <p style="opacity:0.85;max-width:30rem;margin:0 auto 1.75rem;">Get the best prices in Delhi for bulk orders. Perfect for retailers, boutiques & resellers.</p>
+      <button class="btn-primary" style="background:var(--gold-500);color:var(--maroon-900);" onclick="openInquiry()">
+        <i class="fas fa-comments"></i> Request Wholesale Quote
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="margin-bottom:1.25rem;">
+            <img src="assets/images/logo.png" alt="Rajni Bangles" style="height:52px;background:#fff;padding:6px 12px;border-radius:8px;" />
+          </div>
+          <p style="font-size:0.875rem;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:1.25rem;">
+            Delhi’s trusted name for premium Glass, Metal, Lac & Designer Bangles. Wholesale & Retail since 1992.
+          </p>
+          <div style="display:flex;gap:0.75rem;">
+            <a href="#" style="width:2.25rem;height:2.25rem;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" style="width:2.25rem;height:2.25rem;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="width:2.25rem;height:2.25rem;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" style="width:2.25rem;height:2.25rem;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="products.html">Glass Bangles</a></li>
+            <li><a href="products.html">Metal Bangles</a></li>
+            <li><a href="products.html">Lac Bangles</a></li>
+            <li><a href="products.html">Designer Collection</a></li>
+            <li><a href="products.html">Bridal Sets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li style="display:flex;gap:0.5rem;align-items:flex-start;"><i class="fas fa-map-marker-alt" style="color:var(--gold-400);margin-top:0.2rem;"></i> New Delhi, Delhi, India</li>
+            <li style="display:flex;gap:0.5rem;align-items:center;"><i class="fas fa-phone" style="color:var(--gold-400);"></i> +91 80476 60127</li>
+            <li style="display:flex;gap:0.5rem;align-items:center;"><i class="fas fa-envelope" style="color:var(--gold-400);"></i> info@rajanibangles.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Rajni Bangles. All rights reserved.</p>
+        <p>Ready for React / Next.js conversion</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Inquiry Modal -->
+  <div class="modal-overlay" id="inquiryModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeInquiry()"><i class="fas fa-times"></i></button>
+      <div class="modal-body">
+        <div style="width:4rem;height:4rem;margin:0 auto 1rem;border-radius:50%;background:linear-gradient(135deg,var(--maroon-800),var(--maroon-900));display:flex;align-items:center;justify-content:center;color:var(--gold-400);font-size:1.5rem;">
+          <i class="fas fa-comment-dots"></i>
+        </div>
+        <h3>Quick Inquiry</h3>
+        <p class="sub">We’ll get back within a few hours</p>
+        <form onsubmit="handleInquiry(event)">
+          <div class="form-group"><label>Name *</label><input type="text" required placeholder="Your name" /></div>
+          <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" required placeholder="+91 XXXXX XXXXX" /></div>
+          <div class="form-group"><label>Requirement</label>
+            <select>
+              <option>Wholesale Rates</option>
+              <option>Retail Purchase</option>
+              <option>Bridal Collection</option>
+              <option>Bulk Order</option>
+              <option>Visit Showroom</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea rows="3" placeholder="Quantity, colors, design preference..."></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle" style="color:var(--gold-400);font-size:1.25rem;"></i>
+    <span id="toastMsg">Thank you!</span>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

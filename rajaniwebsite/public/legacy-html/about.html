@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Rajni Bangles Delhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .about-grid {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .about-img {
+      position: relative;
+    }
+    .about-img img {
+      width: 100%;
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1rem;
+      background: var(--gold-500);
+      color: var(--maroon-900);
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .about-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+    }
+    .feature-box {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .feature-box .icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      background: var(--maroon-50);
+      color: var(--maroon-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="branches.html"><i class="fas fa-map-marker-alt" style="color:var(--gold-400);margin-right:0.4rem;"></i>Delhi • Multiple Branches</a>
+        <a href="tel:+918047660127"><i class="fas fa-phone-alt" style="color:var(--gold-400);margin-right:0.4rem;"></i>+91 80476 60127</a>
+      </div>
+      <button class="inquiry-btn" onclick="openInquiry()"><i class="fas fa-comment-dots"></i> Inquiry</button>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo.png" alt="Rajni Bangles" class="logo-img" style="height:44px;" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="openInquiry()"><i class="fas fa-envelope-open-text"></i> Get Quote</button>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="products.html">Products</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html" class="active">About</a>
+      <a href="branches.html">Branches</a>
+      <a href="contact.html">Contact</a>
+      <button class="btn-full" onclick="openInquiry()">Inquiry / Get Quote</button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>About Us</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a> / About</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&q=80" alt="Rajni Bangles" />
+          <div class="about-badge">
+            <div class="num">32+</div>
+            <div style="font-size:0.85rem;font-weight:500;">Years of Excellence</div>
+          </div>
+        </div>
+        <div>
+          <div class="subtitle" style="color:var(--gold-600);font-weight:600;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">Our Story</div>
+          <h2 class="font-display" style="font-size:clamp(1.75rem,3vw,2.5rem);color:var(--maroon-900);margin-bottom:1.25rem;line-height:1.3;">
+            Crafting Beauty,<br>Building Trust Since 1992
+          </h2>
+          <p style="color:var(--text-muted);margin-bottom:1.25rem;line-height:1.7;">
+            Rajni Bangles began as a small family business in Delhi with a simple vision — to bring beautiful, high-quality bangles to every woman at fair prices. Over three decades later, we have grown into one of Delhi’s trusted names in wholesale and retail bangles.
+          </p>
+          <p style="color:var(--text-muted);margin-bottom:2rem;line-height:1.7;">
+            We specialize in Glass, Metal, Lac, Velvet, Stone-work and Designer bangles. Whether you are a retailer looking for wholesale rates or a bride searching for the perfect set, we have something special for you.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="feature-box">
+              <div class="icon"><i class="fas fa-award"></i></div>
+              <div>
+                <div style="font-weight:600;color:var(--maroon-900);">Quality First</div>
+                <div style="font-size:0.85rem;color:var(--text-muted);">Premium materials</div>
+              </div>
+            </div>
+            <div class="feature-box">
+              <div class="icon"><i class="fas fa-truck"></i></div>
+              <div>
+                <div style="font-weight:600;color:var(--maroon-900);">Fast Delivery</div>
+                <div style="font-size:0.85rem;color:var(--text-muted);">Across Delhi & beyond</div>
+              </div>
+            </div>
+            <div class="feature-box">
+              <div class="icon"><i class="fas fa-rupee-sign"></i></div>
+              <div>
+                <div style="font-weight:600;color:var(--maroon-900);">Best Rates</div>
+                <div style="font-size:0.85rem;color:var(--text-muted);">Competitive pricing</div>
+              </div>
+            </div>
+            <div class="feature-box">
+              <div class="icon"><i class="fas fa-users"></i></div>
+              <div>
+                <div style="font-weight:600;color:var(--maroon-900);">Retailers Love Us</div>
+                <div style="font-size:0.85rem;color:var(--text-muted);">Trusted by boutiques</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container" style="text-align:center;">
+      <h2 class="font-display" style="font-size:1.75rem;color:var(--maroon-900);margin-bottom:1rem;">Ready to Partner With Us?</h2>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;max-width:30rem;margin-left:auto;margin-right:auto;">Whether wholesale or retail — we are here to serve you with the finest bangles.</p>
+      <button class="btn-primary" onclick="openInquiry()">Get in Touch</button>
+    </div>
+  </section>
+
+  
+  <!-- Our Team -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="subtitle">The People Behind</div>
+        <h2>Our Team</h2>
+        <div class="divider"></div>
+        <p>Passionate experts dedicated to quality and service.</p>
+      </div>
+      <div class="grid-3">
+        <div class="team-card">
+          <div class="photo">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Founder" />
+          </div>
+          <div class="info">
+            <h3>Rajesh Kumar</h3>
+            <div class="role">Founder & Managing Director</div>
+            <p>Leading Rajni Bangles since 1992 with a vision for quality and trust in the wholesale market.</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="photo">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Design Head" />
+          </div>
+          <div class="info">
+            <h3>Priya Sharma</h3>
+            <div class="role">Head of Design</div>
+            <p>Creates trend-setting designs blending traditional craftsmanship with modern aesthetics.</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="photo">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Sales Head" />
+          </div>
+          <div class="info">
+            <h3>Amit Verma</h3>
+            <div class="role">Wholesale Sales Head</div>
+            <p>Ensures seamless bulk orders and builds long-term relationships with retailers across India.</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:var(--gold-500);display:flex;align-items:center;justify-content:center;color:var(--maroon-900);font-family:'Playfair Display',serif;font-weight:700;">R</div>
+            <div class="font-display" style="font-weight:700;font-size:1.25rem;">Rajni Bangles</div>
+          </div>
+          <p style="font-size:0.875rem;color:rgba(255,255,255,0.7);">Premium bangles since 1992.</p>
+        </div>
+        <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>+91 80476 60127</li><li>info@rajanibangles.com</li></ul></div>
+        <div><h4>Follow</h4><div style="display:flex;gap:0.75rem;"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Rajni Bangles. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="inquiryModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeInquiry()"><i class="fas fa-times"></i></button>
+      <div class="modal-body">
+        <h3>Quick Inquiry</h3>
+        <form onsubmit="handleInquiry(event)">
+          <div class="form-group"><label>Name *</label><input type="text" required /></div>
+          <div class="form-group"><label>Phone *</label><input type="tel" required /></div>
+          <div class="form-group"><label>Message</label><textarea rows="3"></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"><i class="fas fa-check-circle" style="color:var(--gold-400);"></i><span id="toastMsg">Thank you!</span></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

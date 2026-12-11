@@ -1,0 +1,30 @@
+@php($isProduct=$module==='products')
+<div class="catalog-editor mx-auto" style="max-width:1100px">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"><div><span class="small text-uppercase fw-bold text-primary" style="letter-spacing:.12em">Catalog management</span><h1 class="h3 fw-bold text-dark mb-1">{{ $record?'Edit ':'New ' }}{{ $isProduct?'product':'category' }}</h1><p class="text-secondary mb-0">{{ $isProduct?'Set product details, category and website availability.':'Create a collection category for the website catalog.' }}</p></div><a href="{{ route('admin.'.$module.'.index') }}" class="btn btn-outline-secondary rounded-3"><i class="fa-solid fa-arrow-left me-2"></i>Back to {{ $module }}</a></div>
+    @if($errors->any())<div class="alert alert-danger rounded-3"><strong>Review these fields:</strong><ul class="mb-0 mt-1">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+    <form method="post" enctype="multipart/form-data" action="{{ $record?route('admin.'.$module.'.update',$record->id):route('admin.'.$module.'.store') }}">@csrf @if($record)@method('PUT')@endif
+        <div class="card border-0 p-3 p-lg-4 mb-3"><div class="d-flex gap-3 align-items-center border-bottom pb-3 mb-4"><span class="d-grid align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary" style="width:44px;height:44px"><i class="fa-solid {{ $isProduct?'fa-gem':'fa-tags' }}"></i></span><div><h2 class="h5 mb-1 fw-bold">{{ $isProduct?'Product information':'Category information' }}</h2><p class="text-secondary small mb-0">Fields marked with * are required.</p></div></div>
+            @if(auth()->user()->user_type==='superadmin'&&!$record&&!$clientId)<div class="mb-4"><label class="form-label fw-semibold">Company / client <span class="text-danger">*</span></label><select name="app_client_id" class="form-select" required><option value="">Choose a client</option>@foreach($clients as $client)<option value="{{ $client->app_client_id }}" @selected(old('app_client_id')===$client->app_client_id)>{{ $client->name }}</option>@endforeach</select></div>@elseif($clientId&&auth()->user()->user_type==='superadmin')<input type="hidden" name="app_client_id" value="{{ $clientId }}"><div class="alert alert-light border rounded-3"><i class="fa-solid fa-building text-primary me-2"></i>{{ $clients->firstWhere('app_client_id',$clientId)?->name ?? 'Selected client' }}</div>@endif
+            <div class="row g-3">
+                @foreach($fields as $field=>$type)
+                    @if(in_array($field,['is_active','is_published','is_featured'])) @continue @endif
+                    <div class="col-12 {{ in_array($type,['textarea'])?'':'col-md-6' }}"><label class="form-label fw-semibold" for="catalog-{{ $field }}">{{ ucfirst(str_replace('_',' ',$field)) }} @if(in_array($field,['name','slug']))<span class="text-danger">*</span>@endif</label>
+                        @if($type==='textarea')<textarea class="form-control" rows="5" id="catalog-{{ $field }}" name="{{ $field }}" placeholder="Add a clear description">{{ old($field,$record->$field??'') }}</textarea>
+                        @elseif($type==='category')<select class="form-select" id="catalog-{{ $field }}" name="category_id"><option value="">Uncategorized</option>@foreach($categories as $category)<option value="{{ $category->id }}" @selected((string)old('category_id',$record->category_id??'')===(string)$category->id)>{{ $category->name }}</option>@endforeach</select>
+                        @else<input class="form-control" id="catalog-{{ $field }}" name="{{ $field }}" type="{{ $type }}" value="{{ old($field,$record->$field??'') }}" @if($field==='price')min="0" step="0.01" placeholder="0.00"@elseif($field==='slug')placeholder="Auto generated from the name when blank"@endif>
+                        @endif
+                        @error($field)<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    </div>
+                @endforeach
+            </div>
+            @include('admin.image-input',['required'=>false])
+        </div>
+        <div class="card border-0 p-3 p-lg-4 mb-3"><h2 class="h6 fw-bold mb-3">Visibility</h2><div class="row g-3">
+            @php($visibilityOptions=['is_published'=>'Published on website','is_active'=>'Active'])
+            @if($isProduct)@php($visibilityOptions['is_featured']='Featured on home page')@endif
+            @foreach($visibilityOptions as $field=>$label)<div class="col-md-6"><div class="d-flex justify-content-between align-items-center border rounded-3 p-3"><div><div class="fw-semibold">{{ $label }}</div><small class="text-secondary">{{ $field==='is_published'?'Controls whether visitors can see this item.':($field==='is_featured'?'Show this product in the homepage featured collection.':'Inactive items are hidden from the public catalog.') }}</small></div><input type="hidden" name="{{ $field }}" value="0"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="catalog-{{ $field }}" name="{{ $field }}" value="1" @checked(old($field,$record->$field??($field==='is_active')))></div></div></div>@endforeach
+        </div></div>
+        <div class="d-flex justify-content-end gap-2 sticky-bottom py-2"><a href="{{ route('admin.'.$module.'.index') }}" class="btn btn-light px-4">Cancel</a><button class="btn btn-primary px-4"><i class="fa-solid fa-floppy-disk me-2"></i>{{ $record?'Save changes':'Create '.($isProduct?'product':'category') }}</button></div>
+    </form>
+</div>
+@push('styles')<style>.catalog-editor .form-control,.catalog-editor .form-select{min-height:48px;border-radius:.7rem;border-color:#dfe6ef}.catalog-editor textarea.form-control{min-height:auto}.catalog-editor .form-control:focus,.catalog-editor .form-select:focus{border-color:#82a6d0;box-shadow:0 0 0 .22rem #2864a81a}.catalog-editor .form-check-input{width:2.6em;height:1.35em;cursor:pointer}.catalog-editor .card{border-radius:1rem;box-shadow:0 8px 30px #10284a0d}.catalog-editor .sticky-bottom{bottom:.5rem;background:#f3f6fbe8;backdrop-filter:blur(8px)}</style>@endpush

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Rajni Bangles Delhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    @media (min-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 1rem;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gallery-item.wide {
+      grid-column: span 2;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(74,10,18,0.8), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="branches.html"><i class="fas fa-map-marker-alt" style="color:var(--gold-400);margin-right:0.4rem;"></i>Delhi • Multiple Branches</a>
+        <a href="tel:+918047660127"><i class="fas fa-phone-alt" style="color:var(--gold-400);margin-right:0.4rem;"></i>+91 80476 60127</a>
+      </div>
+      <button class="inquiry-btn" onclick="openInquiry()"><i class="fas fa-comment-dots"></i> Inquiry</button>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo.png" alt="Rajni Bangles" class="logo-img" style="height:44px;" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="openInquiry()"><i class="fas fa-envelope-open-text"></i> Get Quote</button>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="products.html">Products</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="branches.html">Branches</a>
+      <a href="contact.html">Contact</a>
+      <button class="btn-full" onclick="openInquiry()">Inquiry / Get Quote</button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>Bangle Gallery</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a> / Gallery</div>
+    </div>
+  </div>
+
+  <section class="section" style="background:var(--maroon-900);">
+    <div class="container">
+      <div class="section-header" style="color:#fff;">
+        <div class="subtitle" style="color:var(--gold-400);">Visual Journey</div>
+        <h2 style="color:#fff;">Our Collection in Pictures</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80" alt="Gold Finish" />
+          <div class="overlay">Gold Finish Metal</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" alt="Colorful" />
+          <div class="overlay">Vibrant Glass Sets</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" alt="Bridal" />
+          <div class="overlay">Bridal Grandeur</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&q=80" alt="Designer" />
+          <div class="overlay">Designer Stacks</div>
+        </div>
+        <div class="gallery-item wide">
+          <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=900&q=80" alt="Bridal Collection" />
+          <div class="overlay">Complete Bridal Sets</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Lac" />
+          <div class="overlay">Handcrafted Lac</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" alt="Daily" />
+          <div class="overlay">Daily Wear</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <button class="btn-primary" style="background:var(--gold-500);color:var(--maroon-900);" onclick="openInquiry()">Inquire About Any Design</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:var(--gold-500);display:flex;align-items:center;justify-content:center;color:var(--maroon-900);font-family:'Playfair Display',serif;font-weight:700;">R</div>
+            <div class="font-display" style="font-weight:700;font-size:1.25rem;">Rajni Bangles</div>
+          </div>
+          <p style="font-size:0.875rem;color:rgba(255,255,255,0.7);">Premium bangles since 1992.</p>
+        </div>
+        <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>+91 80476 60127</li><li>info@rajanibangles.com</li></ul></div>
+        <div><h4>Follow</h4><div style="display:flex;gap:0.75rem;"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Rajni Bangles. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="inquiryModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeInquiry()"><i class="fas fa-times"></i></button>
+      <div class="modal-body">
+        <h3>Quick Inquiry</h3>
+        <p class="sub">We’ll get back soon</p>
+        <form onsubmit="handleInquiry(event)">
+          <div class="form-group"><label>Name *</label><input type="text" required /></div>
+          <div class="form-group"><label>Phone *</label><input type="tel" required /></div>
+          <div class="form-group"><label>Message</label><textarea rows="3"></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"><i class="fas fa-check-circle" style="color:var(--gold-400);"></i><span id="toastMsg">Thank you!</span></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

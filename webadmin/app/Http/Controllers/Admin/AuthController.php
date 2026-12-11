@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Controllers\Admin;
+use App\Http\Controllers\Controller;use Illuminate\Http\Request;use Illuminate\Support\Facades\Auth;
+class AuthController extends Controller {public function form(){return view('admin.login');}public function login(Request $r){$credentials=$r->validate(['email'=>'required|email','password'=>'required|string']);if(!Auth::attempt($credentials,$r->boolean('remember')))return back()->withErrors(['email'=>'These credentials do not match our records.']);$r->session()->regenerate();$user=$r->user();if(!$user->is_active){Auth::logout();return back()->withErrors(['email'=>'This account is disabled.']);}$r->session()->put('app_client_id',$user->user_type==='superadmin'?null:$user->app_client_id);return redirect()->intended('/admin');}public function logout(Request $r){Auth::logout();$r->session()->invalidate();$r->session()->regenerateToken();return redirect('/login');}}

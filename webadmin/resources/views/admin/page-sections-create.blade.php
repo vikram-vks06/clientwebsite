@@ -1,0 +1,5 @@
+@extends('layouts.admin')
+@section('title','Add page section')
+@section('content')
+<div class="card p-4 mx-auto" style="max-width:700px"><h1 class="h4">Add section to {{ $page->title }}</h1>@if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif<form method="post" action="{{ route('admin.page-sections.store') }}">@csrf<input type="hidden" name="page_id" value="{{ $page->id }}"><label class="form-label mt-3">Section name</label><input class="form-control" name="name" value="{{ old('name') }}" required maxlength="190"><label class="form-label mt-3">Section type</label><select name="section_type_id" class="form-select" required><option value="">Choose a type</option>@foreach($types as $type)<option value="{{ $type->id }}" @selected(old('section_type_id')==$type->id)>{{ $type->name }}</option>@endforeach</select><p class="small text-secondary mt-2">New sections are drafts until published.</p><a href="{{ route('admin.page-sections.index',['page_id'=>$page->id]) }}" class="btn btn-light">Cancel</a><button class="btn btn-primary">Add section</button></form></div>
+@endsection

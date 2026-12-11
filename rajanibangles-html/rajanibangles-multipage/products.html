@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | Rajni Bangles Delhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;">
+        <a href="branches.html"><i class="fas fa-map-marker-alt" style="color:var(--gold-400);margin-right:0.4rem;"></i>Delhi • Multiple Branches</a>
+        <a href="tel:+918047660127"><i class="fas fa-phone-alt" style="color:var(--gold-400);margin-right:0.4rem;"></i>+91 80476 60127</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:1.25rem;">
+        <div style="display:flex;gap:0.75rem;">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <button class="inquiry-btn" onclick="openInquiry()"><i class="fas fa-comment-dots"></i> Inquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo.png" alt="Rajni Bangles" class="logo-img" style="height:44px;" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="openInquiry()"><i class="fas fa-envelope-open-text"></i> Get Quote</button>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="branches.html">Branches</a>
+      <a href="contact.html">Contact</a>
+      <button class="btn-full" onclick="openInquiry()">Inquiry / Get Quote</button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>Our Products</h1>
+      <div class="breadcrumb"><a href="index.html">Home</a> / Products</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;">
+        <div>
+          <h2 class="font-display" style="font-size:1.75rem;color:var(--maroon-900);">All Bangles</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Browse our complete collection</p>
+        </div>
+        <div class="filter-bar" style="margin:0;">
+          <button class="filter-btn active" data-filter="all" onclick="filterProducts('all')">All</button>
+          <button class="filter-btn" data-filter="glass" onclick="filterProducts('glass')">Glass</button>
+          <button class="filter-btn" data-filter="metal" onclick="filterProducts('metal')">Metal</button>
+          <button class="filter-btn" data-filter="designer" onclick="filterProducts('designer')">Designer</button>
+          <button class="filter-btn" data-filter="bridal" onclick="filterProducts('bridal')">Bridal</button>
+          <button class="filter-btn" data-filter="lac" onclick="filterProducts('lac')">Lac</button>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <div class="card product-card" data-category="glass">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=80" alt="Red Glass" />
+            <div class="tags"><span class="tag">Festive</span><span class="tag">Traditional</span></div>
+          </div>
+          <div class="body">
+            <h3>Classic Red Glass Bangles Set</h3>
+            <div class="price">₹ 90 / Box</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card" data-category="metal">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80" alt="Metal" />
+            <div class="tags"><span class="tag">Metal</span><span class="tag">Designer</span></div>
+          </div>
+          <div class="body">
+            <h3>Designer Metal Bangle Set</h3>
+            <div class="price">₹ 180 / Box</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card" data-category="designer">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80" alt="Stone" />
+            <div class="tags"><span class="tag">Stone Work</span><span class="tag">Party</span></div>
+          </div>
+          <div class="body">
+            <h3>Stone Work Glass Bangles</h3>
+            <div class="price">₹ 65 / Box</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card" data-category="bridal">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80" alt="Bridal" />
+            <div class="tags"><span class="tag">Bridal</span><span class="tag">Wedding</span></div>
+          </div>
+          <div class="body">
+            <h3>Bridal Gold Finish Set</h3>
+            <div class="price">₹ 450 / Set</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card" data-category="lac">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&q=80" alt="Lac" />
+            <div class="tags"><span class="tag">Lac</span><span class="tag">Traditional</span></div>
+          </div>
+          <div class="body">
+            <h3>Lac Handcrafted Bangles</h3>
+            <div class="price">₹ 120 / Set</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card" data-category="glass">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500&q=80" alt="Dotted" />
+            <div class="tags"><span class="tag">Daily Wear</span><span class="tag">Colorful</span></div>
+          </div>
+          <div class="body">
+            <h3>Fancy Dotted Glass Set</h3>
+            <div class="price">₹ 35 / Dozen</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card" data-category="designer">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=500&q=80" alt="Velvet" />
+            <div class="tags"><span class="tag">Velvet</span><span class="tag">Elegant</span></div>
+          </div>
+          <div class="body">
+            <h3>Velvet Glass Bangles</h3>
+            <div class="price">₹ 115 / Box</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+        <div class="card product-card" data-category="metal">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=80" alt="Heart" />
+            <div class="tags"><span class="tag">Designer</span><span class="tag">Unique</span></div>
+          </div>
+          <div class="body">
+            <h3>Heart Shape Designer Bangles</h3>
+            <div class="price">₹ 200 / Box</div>
+            <div class="actions">
+              <a href="product-detail.html" class="btn-view">View Details</a>
+              <button class="btn-inquiry" onclick="openInquiry()">Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem;">
+        <button class="btn-primary" onclick="openInquiry()">Request Full Catalog / Wholesale Rates</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+            <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:var(--gold-500);display:flex;align-items:center;justify-content:center;color:var(--maroon-900);font-family:'Playfair Display',serif;font-weight:700;">R</div>
+            <div>
+              <div class="font-display" style="font-weight:700;font-size:1.25rem;">Rajni Bangles</div>
+              <div style="font-size:0.7rem;color:var(--gold-400);">Since 1992</div>
+            </div>
+          </div>
+          <p style="font-size:0.875rem;color:rgba(255,255,255,0.7);">Delhi’s trusted name for premium bangles.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="products.html">Glass Bangles</a></li>
+            <li><a href="products.html">Metal Bangles</a></li>
+            <li><a href="products.html">Bridal Sets</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fas fa-phone" style="color:var(--gold-400);margin-right:0.5rem;"></i> +91 80476 60127</li>
+            <li><i class="fas fa-envelope" style="color:var(--gold-400);margin-right:0.5rem;"></i> info@rajanibangles.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Rajni Bangles. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="inquiryModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeInquiry()"><i class="fas fa-times"></i></button>
+      <div class="modal-body">
+        <div style="width:4rem;height:4rem;margin:0 auto 1rem;border-radius:50%;background:linear-gradient(135deg,var(--maroon-800),var(--maroon-900));display:flex;align-items:center;justify-content:center;color:var(--gold-400);font-size:1.5rem;"><i class="fas fa-comment-dots"></i></div>
+        <h3>Quick Inquiry</h3>
+        <p class="sub">We’ll get back within a few hours</p>
+        <form onsubmit="handleInquiry(event)">
+          <div class="form-group"><label>Name *</label><input type="text" required placeholder="Your name" /></div>
+          <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" required placeholder="+91 XXXXX XXXXX" /></div>
+          <div class="form-group"><label>Requirement</label><select><option>Wholesale Rates</option><option>Retail Purchase</option><option>Bridal Collection</option><option>Bulk Order</option></select></div>
+          <div class="form-group"><label>Message</label><textarea rows="3"></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"><i class="fas fa-check-circle" style="color:var(--gold-400);"></i><span id="toastMsg">Thank you!</span></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
