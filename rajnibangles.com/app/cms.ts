@@ -66,7 +66,13 @@ export async function getCmsReviews(): Promise<CmsReview[]> {
 
 export async function getPageLayout(slug:string):Promise<PageLayout|null> {
   const credentials=cmsCredentials();if(!credentials)return null;
-  const pageSlug=slug==='index'?'home':slug;
+  const pageSlug=slug==='index'
+    ? 'home'
+    : slug==='contact'
+      ? 'Contacts'
+      : slug==='product-detail'
+        ? 'Products Details'
+        : slug;
   try {const response=await fetch(`${credentials.api}/api/v1/page-layout/${encodeURIComponent(pageSlug)}`,{headers:credentials.headers,cache:'no-store'});if(!response.ok)return null;const result=await response.json();return result.data??null;}catch{return null;}
 }
 
