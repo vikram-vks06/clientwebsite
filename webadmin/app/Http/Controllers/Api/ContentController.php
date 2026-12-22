@@ -45,7 +45,54 @@ class ContentController extends Controller
         return response()->json(['data'=>$page])
         ->header('Cache-Control','private, no-store'); 
     }
-    public function pageLayout(Request $request,string $slug) { $id=$this->clientId($request);$page=Content::forClient($id)->where('type','page')->where('slug',$slug)->where('is_published',true)->firstOrFail();$query=PageSection::where('app_client_id',$id)->where('page_id',$page->id);$sections=$query->where('is_published',true)->with(['type','source'])->orderBy('sort_order')->orderBy('id')->get()->map(fn($s)=>['id'=>$s->id,'type'=>$s->type->key,'data'=>$this->sectionData($request,$s,$id)]);return response()->json(['data'=>['title'=>$page->title,'seo_title'=>$page->seo_title,'seo_description'=>$page->seo_description,'has_layout'=>(bool)$page->use_sections,'sections'=>$sections]])->header('Cache-Control','private, no-store'); }
+    public function home(Request $request)
+    {
+        $id = $this->clientId($request);
+        $page = Content::forClient($id)
+            ->where('type', 'page')
+            ->whereIn('slug', ['index', 'home'])
+            ->where('is_published', true)
+            ->orderByRaw("CASE WHEN slug = 'index' THEN 0 ELSE 1 END")
+            ->firstOrFail();
+
+        return $this->pageLayoutResponse($request, $page, $id);
+    }
+    public function pageLayout(Request $request, string $slug)
+    {
+        $id = $this->clientId($request);
+        $page = Content::forClient($id)
+            ->where('type', 'page')
+            ->where('slug', $slug)
+            ->where('is_published', true)
+            ->firstOrFail();
+
+        return $this->pageLayoutResponse($request, $page, $id);
+    }
+    private function pageLayoutResponse(Request $request, Content $page, string $clientId)
+    {
+        $sections = PageSection::where('app_client_id', $clientId)
+            ->where('page_id', $page->id)
+            ->where('is_published', true)
+            ->with(['type', 'source'])
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(fn($section) => [
+                'id' => $section->id,
+                'type' => $section->type->key,
+                'data' => $this->sectionData($request, $section, $clientId),
+            ]);
+
+        return response()->json([
+            'data' => [
+                'title' => $page->title,
+                'seo_title' => $page->seo_title,
+                'seo_description' => $page->seo_description,
+                'has_layout' => (bool) $page->use_sections,
+                'sections' => $sections,
+            ],
+        ])->header('Cache-Control', 'private, no-store');
+    }
     public function siteSettings(Request $request) { $settings=SiteSetting::where('app_client_id',$this->clientId($request))->first();$data=$settings?->data??[];if(isset($data['logo']))$data['logo']=$this->imageUrl($request,$data['logo'],isset($data['logo_link_type'])?(int)$data['logo_link_type']:null);return response()->json(['data'=>$data?:new \stdClass()])->header('Cache-Control','private, no-store'); }
     public function categories(Request $request) { $perPage=min(max($request->integer('per_page',100),1),100); $data=Category::forClient($this->clientId($request))->where('is_active',true)->where('is_published',true)->orderBy('name')->paginate($perPage); $data->through(function($item)use($request){$item->image=$this->imageUrl($request,$item->image,$item->image_link_type);return $item;}); return response()->json(['data'=>$data]); }
     public function products(Request $request) { $query=Product::with('category:id,name,slug')->forClient($this->clientId($request))->where('is_active',true)->where('is_published',true)->orderBy('created_at','desc'); if($request->filled('category')) $query->where('category_id',$request->integer('category')); $perPage=min(max($request->integer('per_page',100),1),100); $data=$query->paginate($perPage); $data->through(function($item)use($request){$item->image=$this->imageUrl($request,$item->image,$item->image_link_type);return $item;}); return response()->json(['data'=>$data]); }

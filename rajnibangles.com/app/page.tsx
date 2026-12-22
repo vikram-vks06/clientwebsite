@@ -5,6 +5,8 @@ import {
   getCmsVideos,
   getCmsHeroSlides,
   getCmsReviews,
+  getOtherPageData,
+  getSiteSettings,
 } from './cms';
 import HomeSections from './home-sections';
 
@@ -33,12 +35,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [pageRes, catalogRes, videosRes, slidesRes, reviewsRes] = await Promise.allSettled([
+  const [pageRes, catalogRes, videosRes, slidesRes, reviewsRes, otherRes, settingsRes] = await Promise.allSettled([
     getPageLayout('index'),
     getHomeCatalog(),
     getCmsVideos(),
     getCmsHeroSlides(),
     getCmsReviews(),
+    getOtherPageData(),
+    getSiteSettings(),
   ]);
 
   const page = pageRes.status === 'fulfilled' ? pageRes.value : null;
@@ -49,6 +53,11 @@ export default async function Home() {
   const videos = videosRes.status === 'fulfilled' ? videosRes.value : [];
   const slides = slidesRes.status === 'fulfilled' ? slidesRes.value : [];
   const reviews = reviewsRes.status === 'fulfilled' ? reviewsRes.value : [];
+  const other =
+    otherRes.status === 'fulfilled' && otherRes.value
+      ? otherRes.value
+      : { branches: [], gallery: [] };
+  const settings = settingsRes.status === 'fulfilled' ? settingsRes.value : {};
 
   const title = page?.title || 'Rajni Bangles';
   const sections = Array.isArray(page?.sections) ? page.sections : [];
@@ -63,6 +72,9 @@ export default async function Home() {
         videos={videos}
         slides={slides}
         reviews={reviews}
+        branches={other.branches}
+        gallery={other.gallery}
+        settings={settings}
       />
     </main>
   );
