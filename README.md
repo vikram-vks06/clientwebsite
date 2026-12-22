@@ -4,7 +4,7 @@
 
 Next.js 16 App Router storefront. **Every public page body and title is fetched server-side from Laravel's client-scoped API and stored in MySQL `contents`.** The `/[slug]` route also renders CMS-created pages dynamically; `sitemap.xml` lists published CMS pages. Product, category, branch, and gallery records are fetched from Laravel through the server-only Next.js `/api/catalog` proxy and update their page sections. Inquiry submissions go through `/api/inquiries` to Laravel. Legacy HTML files are import sources only; they are not used as the storefront's live page source.
 
-Use Node.js 20.9 or newer. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL`, `CMS_API_URL`, `CMS_CLIENT_ID`, and `CMS_CLIENT_KEY`. These CMS credentials are server-only (never use a `NEXT_PUBLIC_` prefix). The homepage sections load from Laravel's `/api/v1/home` endpoint; other page layouts load from `/api/v1/page-layout/{slug}`. The catalog proxy sends the credentials in headers to Laravel's `/api/v1/products`, `/api/v1/categories`, `/api/v1/branches`, and `/api/v1/gallery` endpoints.
+Use Node.js 20.9 or newer. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL`, `CMS_API_URL`, `CMS_CLIENT_ID`, and `CMS_CLIENT_KEY`. These CMS credentials are server-only (never use a `NEXT_PUBLIC_` prefix). The homepage sections load from Laravel's `/api/v1/page-layout/home` endpoint; other page layouts load from `/api/v1/page-layout/{slug}`. The catalog proxy sends the credentials in headers to Laravel's `/api/v1/products`, `/api/v1/categories`, `/api/v1/branches`, and `/api/v1/gallery` endpoints.
 
 ## Laravel CMS and API (`webadmin`)
 

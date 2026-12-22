@@ -45,26 +45,17 @@ class ContentController extends Controller
         return response()->json(['data'=>$page])
         ->header('Cache-Control','private, no-store'); 
     }
-    public function home(Request $request)
-    {
-        $id = $this->clientId($request);
-        $page = Content::forClient($id)
-            ->where('type', 'page')
-            ->whereIn('slug', ['index', 'home'])
-            ->where('is_published', true)
-            ->orderByRaw("CASE WHEN slug = 'index' THEN 0 ELSE 1 END")
-            ->firstOrFail();
-
-        return $this->pageLayoutResponse($request, $page, $id);
-    }
     public function pageLayout(Request $request, string $slug)
     {
         $id = $this->clientId($request);
-        $page = Content::forClient($id)
+        $query = Content::forClient($id)
             ->where('type', 'page')
-            ->where('slug', $slug)
-            ->where('is_published', true)
-            ->firstOrFail();
+            ->where('is_published', true);
+        $page = $slug === 'home'
+            ? $query->whereIn('slug', ['home', 'index'])
+                ->orderByRaw("CASE WHEN slug = 'home' THEN 0 ELSE 1 END")
+                ->firstOrFail()
+            : $query->where('slug', $slug)->firstOrFail();
 
         return $this->pageLayoutResponse($request, $page, $id);
     }

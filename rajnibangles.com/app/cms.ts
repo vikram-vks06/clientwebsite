@@ -66,19 +66,8 @@ export async function getCmsReviews(): Promise<CmsReview[]> {
 
 export async function getPageLayout(slug:string):Promise<PageLayout|null> {
   const credentials=cmsCredentials();if(!credentials)return null;
-  const endpoints=slug==='index'
-    ? ['home','page-layout/index']
-    : [`page-layout/${encodeURIComponent(slug)}`];
-  for(const endpoint of endpoints){
-    try {
-      const response=await fetch(`${credentials.api}/api/v1/${endpoint}`,{headers:credentials.headers,cache:'no-store'});
-      if(endpoint==='home'&&response.status===404)continue;
-      if(!response.ok)return null;
-      const result=await response.json();
-      return result.data??null;
-    }catch{return null;}
-  }
-  return null;
+  const pageSlug=slug==='index'?'home':slug;
+  try {const response=await fetch(`${credentials.api}/api/v1/page-layout/${encodeURIComponent(pageSlug)}`,{headers:credentials.headers,cache:'no-store'});if(!response.ok)return null;const result=await response.json();return result.data??null;}catch{return null;}
 }
 
 export async function getHomeCatalog():Promise<{categories:CmsCategory[];products:CmsProduct[]}> {

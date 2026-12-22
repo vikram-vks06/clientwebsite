@@ -6,7 +6,6 @@ use App\Http\Controllers\Api\VideoController;
 Route::prefix('v1')->middleware('client.key')->group(function(){
  Route::get('/pages', [ContentController::class,'pages']);
  Route::get('/pages/{slug}', [ContentController::class,'page']);
- Route::get('/home', [ContentController::class,'home']);
  Route::get('/page-layout/{slug}', [ContentController::class,'pageLayout']);
  Route::get('/site', [ContentController::class,'site']);
  Route::get('/site-settings', [ContentController::class,'siteSettings']);
